@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import com.eerussianguy.beneath.Beneath;
+import com.eerussianguy.beneath.common.blocks.BeneathBlocks;
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import com.eerussianguy.beneath.recipes.CraftingRecipes;
 import com.eerussianguy.beneath.recipes.Recipes;
@@ -21,14 +22,19 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.fluids.SimpleFluid;
 import net.dries007.tfc.common.fluids.TFCFluids;
 import net.dries007.tfc.common.items.TFCItems;
+import net.dries007.tfc.common.player.ChiselMode;
 import net.dries007.tfc.common.recipes.BarrelRecipe;
+import net.dries007.tfc.common.recipes.ChiselRecipe;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
+import net.dries007.tfc.common.recipes.ingredients.BlockIngredient;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
 import net.dries007.tfc.util.Helpers;
 
@@ -75,6 +81,13 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
         this.output = output;
         craftingRecipes();
 
+        BeneathBlocks.WOODS.forEach((wood, blocks) -> {
+            final Block planks = blocks.get(Wood.BlockType.PLANKS).get();
+            final Block slab = blocks.get(Wood.BlockType.SLAB).get();
+            add(new ChiselRecipe(BlockIngredient.of(planks), blocks.get(Wood.BlockType.STAIRS).get().defaultBlockState(), ChiselMode.STAIR.value(), ItemStackProvider.empty()));
+            add(new ChiselRecipe(BlockIngredient.of(planks), slab.defaultBlockState(), ChiselMode.SLAB.value(), ItemStackProvider.of(slab)));
+        });
+
         add("slime_ball", new QuernRecipe(Ingredient.of(BeneathItems.RAW_SLIME), ItemStackProvider.of(Items.SLIME_BALL)));
 
         barrel()
@@ -86,8 +99,8 @@ public class BuiltinRecipes extends RecipeProvider implements Recipes,
         // Heat Recipes from Melting
         for (BuiltinItemHeat.MeltingRecipe melt : meltingRecipes)
         {
-            add(nameOf(melt.item()), new HeatingRecipe(
-                Ingredient.of(melt.item()),
+            add(melt.name(), new HeatingRecipe(
+                melt.ingredient(),
                 ItemStackProvider.empty(),
                 new FluidStack(fluidOf(melt.metal()), melt.units()),
                 temperatureOf(melt.metal()),

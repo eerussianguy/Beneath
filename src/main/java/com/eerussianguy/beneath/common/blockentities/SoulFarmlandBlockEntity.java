@@ -92,7 +92,8 @@ public class SoulFarmlandBlockEntity extends TFCBlockEntity
     public void addUpToMinimumNutrient(NutrientType type, float minimumValue, float add)
     {
         final float current = nutrients[type.ordinal()];
-        setNutrient(type, Math.min(minimumValue, current + add));
+        if (current < minimumValue)
+            setNutrient(type, Math.min(minimumValue, current + add));
     }
 
     public void setNutrient(NutrientType type, float value)

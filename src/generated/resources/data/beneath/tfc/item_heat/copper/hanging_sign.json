@@ -1,0 +1,13 @@
+{
+  "forging_temperature": 648.0,
+  "heat_capacity": 0.114285715,
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/copper/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/copper/warped"
+    }
+  ],
+  "welding_temperature": 864.0
+}

@@ -1,0 +1,8 @@
+{
+  "type": "tfc:chisel",
+  "ingredient": [
+    "beneath:wood/planks/warped"
+  ],
+  "mode": "tfc:stair",
+  "result": "beneath:wood/planks/warped_stairs"
+}

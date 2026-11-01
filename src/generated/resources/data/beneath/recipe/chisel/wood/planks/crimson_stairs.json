@@ -1,0 +1,8 @@
+{
+  "type": "tfc:chisel",
+  "ingredient": [
+    "beneath:wood/planks/crimson"
+  ],
+  "mode": "tfc:stair",
+  "result": "beneath:wood/planks/crimson_stairs"
+}

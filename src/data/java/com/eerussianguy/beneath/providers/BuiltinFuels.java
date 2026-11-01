@@ -4,9 +4,12 @@ import java.util.concurrent.CompletableFuture;
 import com.eerussianguy.beneath.Accessors;
 import com.eerussianguy.beneath.common.blocks.BeneathBlocks;
 import com.eerussianguy.beneath.common.blocks.Stem;
+import com.eerussianguy.beneath.common.items.BeneathItemTags;
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
@@ -26,18 +29,14 @@ public class BuiltinFuels extends DataManagerProvider<Fuel> implements Accessors
     {
         add("cursecoal", BeneathItems.CURSECOAL, 1800, 1350, 1f);
 
-        for (Stem wood : Stem.values())
-        {
-            add(wood.name().toLowerCase() + "_log",
-                Ingredient.of(
-                    BeneathBlocks.WOODS.get(wood).get(Wood.BlockType.LOG).get(),
-                    BeneathBlocks.WOODS.get(wood).get(Wood.BlockType.WOOD).get(),
-                    BeneathBlocks.WOODS.get(wood).get(Wood.BlockType.STRIPPED_WOOD).get(),
-                    BeneathBlocks.WOODS.get(wood).get(Wood.BlockType.STRIPPED_LOG).get()
-                ),
-                800, 1000, 0.6f
-            );
-        }
+        add(Stem.CRIMSON, BeneathItemTags.CRIMSON_LOGS, 800, 1000, 0.6f);
+        add(Stem.WARPED, BeneathItemTags.WARPED_LOGS, 800, 1000, 0.6f);
+    }
+
+    private void add(Stem wood, TagKey<Item> logs, int duration, float temperature, float purity)
+    {
+        add(wood.getSerializedName() + "_logs", Ingredient.of(logs), duration, temperature, purity);
+        add(wood.getSerializedName() + "_planks", Ingredient.of(BeneathBlocks.WOODS.get(wood).get(Wood.BlockType.PLANKS)), (int) (duration * 0.4f), temperature + 50f, purity);
     }
 
     private void add(String name, ItemLike item, int duration, float temperature, float purity)

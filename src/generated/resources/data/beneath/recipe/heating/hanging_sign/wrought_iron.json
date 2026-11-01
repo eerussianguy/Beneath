@@ -1,0 +1,16 @@
+{
+  "type": "tfc:heating",
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/wrought_iron/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/wrought_iron/warped"
+    }
+  ],
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/wrought_iron"
+  },
+  "temperature": 1535.0
+}

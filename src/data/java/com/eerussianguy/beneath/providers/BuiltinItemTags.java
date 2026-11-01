@@ -86,35 +86,51 @@ public class BuiltinItemTags extends TagsProvider<Item> implements Accessors
 
         makeStandardLogTag(Stem.CRIMSON, BeneathItemTags.CRIMSON_LOGS);
         makeStandardLogTag(Stem.WARPED, BeneathItemTags.WARPED_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTags(BeneathItemTags.CRIMSON_LOGS, BeneathItemTags.WARPED_LOGS);
+        tag(ItemTags.LOGS).addTags(BeneathItemTags.CRIMSON_LOGS, BeneathItemTags.WARPED_LOGS);
         addAll(Wood.BlockType.PLANKS, ItemTags.PLANKS);
         addAll(Wood.BlockType.DOOR, ItemTags.WOODEN_DOORS);
         addAll(Wood.BlockType.TRAPDOOR, ItemTags.WOODEN_TRAPDOORS);
         addAll(Wood.BlockType.FENCE, ItemTags.WOODEN_FENCES);
         addAll(Wood.BlockType.LOG_FENCE, ItemTags.WOODEN_FENCES);
         addAll(Wood.BlockType.FENCE_GATE, ItemTags.FENCE_GATES);
-        addAll(Wood.BlockType.BUTTON, ItemTags.BUTTONS);
+        addAll(Wood.BlockType.FENCE_GATE, Tags.Items.FENCE_GATES_WOODEN);
+        addAll(Wood.BlockType.BUTTON, ItemTags.WOODEN_BUTTONS);
         addAll(Wood.BlockType.PRESSURE_PLATE, ItemTags.WOODEN_PRESSURE_PLATES);
         addAll(Wood.BlockType.SLAB, ItemTags.WOODEN_SLABS);
         addAll(Wood.BlockType.STAIRS, ItemTags.WOODEN_STAIRS);
-        addAll(Wood.BlockType.WORKBENCH, TFCTags.Items.WORKBENCHES);
-        addAll(Wood.BlockType.CHEST, Tags.Items.CHESTS_WOODEN);
-        addAll(Wood.BlockType.TRAPPED_CHEST, Tags.Items.CHESTS_TRAPPED);
-        addAll(Wood.BlockType.TRAPPED_CHEST, Tags.Items.CHESTS_WOODEN);
-        addAll(Wood.BlockType.LOG_FENCE, ItemTags.WOODEN_FENCES);
-        addAll(Wood.BlockType.TWIG, Tags.Items.RODS_WOODEN);
-        addAll(Wood.BlockType.TWIG, TFCTags.Items.TWIGS);
+        addAll(Wood.BlockType.LEAVES, ItemTags.LEAVES);
+        addAll(Wood.BlockType.SAPLING, ItemTags.SAPLINGS);
         tag(ItemTags.SIGNS).add(BeneathItems.SIGNS);
         tag(ItemTags.HANGING_SIGNS).add2(BeneathItems.HANGING_SIGNS);
-        tag(TFCTags.Items.SUPPORT_BEAMS).add(BeneathItems.SUPPORTS);
-        tag(TFCTags.Items.LUMBER).add(BeneathItems.LUMBER);
-        tag(TFCTags.Items.MINECARTS).add(BeneathItems.CHEST_MINECARTS);
+        tag(ItemTags.BOATS).add(BeneathItems.BOATS);
+
+        addAll(Wood.BlockType.WORKBENCH, Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES);
+        addAll(Wood.BlockType.CHEST, Tags.Items.CHESTS_WOODEN);
+        addAll(Wood.BlockType.TRAPPED_CHEST, Tags.Items.CHESTS_WOODEN);
+        addAll(Wood.BlockType.TRAPPED_CHEST, Tags.Items.CHESTS_TRAPPED);
+        addAll(Wood.BlockType.TWIG, Tags.Items.RODS_WOODEN);
+
+        addAll(Wood.BlockType.WORKBENCH, TFCTags.Items.WORKBENCHES);
+        addAll(Wood.BlockType.TOOL_RACK, TFCTags.Items.TOOL_RACKS);
+        addAll(Wood.BlockType.SCRIBING_TABLE, TFCTags.Items.SCRIBING_TABLES);
+        addAll(Wood.BlockType.SEWING_TABLE, TFCTags.Items.SEWING_TABLES);
+        addAll(Wood.BlockType.SLUICE, TFCTags.Items.SLUICES);
+        addAll(Wood.BlockType.LOOM, TFCTags.Items.LOOMS);
         addAll(Wood.BlockType.BARREL, TFCTags.Items.BARRELS);
+        addAll(Wood.BlockType.TWIG, TFCTags.Items.TWIGS);
+        addAll(Wood.BlockType.WATER_WHEEL, TFCTags.Items.WATER_WHEELS);
+        addAll(Wood.BlockType.AXLE, TFCTags.Items.AXLES);
+        addAll(Wood.BlockType.GEAR_BOX, TFCTags.Items.GEAR_BOXES);
+        addAll(Wood.BlockType.CLUTCH, TFCTags.Items.CLUTCHES);
+        addAll(Wood.BlockType.BARREL, TFCTags.Items.MINECART_HOLDABLE);
+        addAll(Wood.BlockType.FALLEN_LEAVES, TFCTags.Items.FALLEN_LEAVES);
         addAll(Wood.BlockType.BARREL, TFCTags.Items.CARRIED_BY_HORSE);
         addAll(Wood.BlockType.CHEST, TFCTags.Items.CARRIED_BY_HORSE);
         addAll(Wood.BlockType.TRAPPED_CHEST, TFCTags.Items.CARRIED_BY_HORSE);
-        addAll(Wood.BlockType.LEAVES, ItemTags.LEAVES);
-        addAll(Wood.BlockType.FALLEN_LEAVES, TFCTags.Items.FALLEN_LEAVES);
-        addAll(Wood.BlockType.SAPLING, ItemTags.SAPLINGS);
+        tag(TFCTags.Items.SUPPORT_BEAMS).add(BeneathItems.SUPPORTS);
+        tag(TFCTags.Items.LUMBER).add(BeneathItems.LUMBER);
+        tag(TFCTags.Items.MINECARTS).add(BeneathItems.CHEST_MINECARTS);
     }
 
     private void addAll(Wood.BlockType type, TagKey<Item> tag)

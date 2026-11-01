@@ -1,0 +1,12 @@
+{
+  "type": "tfc:chisel",
+  "ingredient": [
+    "beneath:wood/planks/crimson"
+  ],
+  "item_output": {
+    "count": 1,
+    "id": "beneath:wood/planks/crimson_slab"
+  },
+  "mode": "tfc:slab",
+  "result": "beneath:wood/planks/crimson_slab"
+}

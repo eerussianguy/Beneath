@@ -1,0 +1,13 @@
+{
+  "forging_temperature": 921.00006,
+  "heat_capacity": 0.114285715,
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/wrought_iron/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/wrought_iron/warped"
+    }
+  ],
+  "welding_temperature": 1228.0
+}

@@ -1,8 +1,8 @@
 {
-  "forging_temperature": 0.36,
-  "heat_capacity": 353333.34,
+  "forging_temperature": 636.0,
+  "heat_capacity": 1.6666666,
   "ingredient": {
     "item": "beneath:gold_chunk"
   },
-  "welding_temperature": 0.48000002
+  "welding_temperature": 848.0
 }

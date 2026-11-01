@@ -276,6 +276,7 @@ public class HellforgeBlockEntity extends TickableInventoryBlockEntity<ItemStack
         burnTemperature = nbt.getFloat("burnTemperature");
         lastPlayerTick = nbt.getLong("lastPlayerTick");
         super.loadAdditional(nbt, access);
+        needsRecipeUpdate = true;
     }
 
     @Override

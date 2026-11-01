@@ -41,6 +41,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.RenderHelpers;
 import net.dries007.tfc.client.extensions.ItemRendererExtension;
+import net.dries007.tfc.client.model.entity.HorseChestLayer;
 import net.dries007.tfc.client.particle.GlintParticleProvider;
 import net.dries007.tfc.client.render.blockentity.ChestItemRenderer;
 import net.dries007.tfc.client.render.entity.SimpleMobRenderer;
@@ -74,6 +75,12 @@ public class ClientModEvents
             {
                 Sheets.addWoodType(stem.getVanillaWoodType());
             }
+
+            BeneathBlocks.WOODS.forEach((wood, map) -> {
+                HorseChestLayer.registerChest(map.get(CHEST).get().asItem(), Beneath.identifier("textures/entity/chest/horse/" + wood.getSerializedName() + ".png"));
+                HorseChestLayer.registerChest(map.get(TRAPPED_CHEST).get().asItem(), Beneath.identifier("textures/entity/chest/horse/" + wood.getSerializedName() + ".png"));
+                HorseChestLayer.registerChest(map.get(BARREL).get().asItem(), Beneath.identifier("textures/entity/chest/horse/" + wood.getSerializedName() + "_barrel.png"));
+            });
         });
 
         final RenderType solid = RenderType.solid();

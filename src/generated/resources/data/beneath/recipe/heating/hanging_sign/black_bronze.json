@@ -1,0 +1,16 @@
+{
+  "type": "tfc:heating",
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/black_bronze/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/black_bronze/warped"
+    }
+  ],
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/black_bronze"
+  },
+  "temperature": 1070.0
+}

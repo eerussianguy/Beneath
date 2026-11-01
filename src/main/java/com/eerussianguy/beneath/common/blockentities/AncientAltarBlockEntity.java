@@ -238,11 +238,11 @@ public class AncientAltarBlockEntity extends InventoryBlockEntity<ItemStackHandl
         }
 
         // regular interaction
-        if (!inv.getStackInSlot(0).isEmpty())
-        {
-            ItemHandlerHelper.giveItemToPlayer(player, inv.extractItem(0, 64, false));
-        }
-        ItemHandlerHelper.giveItemToPlayer(player, inv.insertItem(0, held.split(64), false));
+        final ItemStack incoming = held.split(64);
+        final ItemStack outgoing = inv.extractItem(0, 64, false);
+        final ItemStack leftover = inv.insertItem(0, incoming, false);
+        ItemHandlerHelper.giveItemToPlayer(player, outgoing);
+        ItemHandlerHelper.giveItemToPlayer(player, leftover);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 

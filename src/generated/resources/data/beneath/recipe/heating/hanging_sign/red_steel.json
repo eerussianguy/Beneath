@@ -1,0 +1,16 @@
+{
+  "type": "tfc:heating",
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/red_steel/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/red_steel/warped"
+    }
+  ],
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/red_steel"
+  },
+  "temperature": 1540.0
+}

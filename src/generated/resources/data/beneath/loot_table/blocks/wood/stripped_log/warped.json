@@ -37,22 +37,6 @@
             },
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "condition": "minecraft:inverted",
-                  "term": {
-                    "block": "beneath:wood/stripped_log/warped",
-                    "condition": "minecraft:block_state_property",
-                    "properties": {
-                      "branch_direction": "none"
-                    }
-                  }
-                }
-              ],
-              "name": "beneath:wood/log/warped"
-            },
-            {
-              "type": "minecraft:item",
               "name": "beneath:wood/stripped_log/warped"
             }
           ]

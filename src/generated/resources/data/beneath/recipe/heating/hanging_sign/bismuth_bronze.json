@@ -1,0 +1,16 @@
+{
+  "type": "tfc:heating",
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/bismuth_bronze/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/bismuth_bronze/warped"
+    }
+  ],
+  "result_fluid": {
+    "amount": 4,
+    "id": "tfc:metal/bismuth_bronze"
+  },
+  "temperature": 985.0
+}

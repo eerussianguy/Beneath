@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.SequentialEntry;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -231,7 +232,8 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
                 createFallingLeaves(block);
                 break;
             case SLAB:
-                createSlabItemTable(block);
+                add(block, this::createSlabItemTable);
+                break;
             default:
                 dropSelf(block);
         }
@@ -298,20 +300,29 @@ public class BuiltinBlockLootTables extends BlockLootSubProvider implements Acce
     protected void createLogDrops(Stem species, Wood.BlockType blockType)
     {
         final Block thisBlock = species.getBlock(blockType).get();
-        final Item logItem = species.getBlock(Wood.BlockType.LOG).get().asItem();
+        final LootPoolEntryContainer.Builder<?> hammerDrop = lootTableItem(Items.STICK)
+            .when(isHammer())
+            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)));
+        final LootPoolEntryContainer.Builder<?> drops = switch (blockType)
+        {
+            case WOOD, STRIPPED_WOOD -> AlternativesEntry.alternatives(
+                hammerDrop,
+                lootTableItem(thisBlock)
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(thisBlock).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TFCBlockStateProperties.BRANCH_DIRECTION, BranchDirection.NONE))),
+                lootTableItem(species.getBlock(blockType == Wood.BlockType.WOOD ? Wood.BlockType.LOG : Wood.BlockType.STRIPPED_LOG).get())
+            );
+            default -> AlternativesEntry.alternatives(
+                hammerDrop,
+                lootTableItem(thisBlock)
+            );
+        };
 
         add(thisBlock, LootTable.lootTable()
             .withPool(
                 lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .add(AlternativesEntry.alternatives(
-                        lootTableItem(Items.STICK)
-                            .when(isHammer())
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F))),
-                        lootTableItem(logItem)
-                            .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(thisBlock).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TFCBlockStateProperties.BRANCH_DIRECTION, BranchDirection.NONE)).invert()),
-                        lootTableItem(thisBlock.asItem())
-                    )).when(survivesExplosion())
+                    .add(drops)
+                    .when(survivesExplosion())
             )
         );
     }

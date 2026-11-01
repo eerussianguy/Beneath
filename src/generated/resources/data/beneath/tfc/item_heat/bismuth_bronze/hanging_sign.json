@@ -1,0 +1,13 @@
+{
+  "forging_temperature": 591.0,
+  "heat_capacity": 0.114285715,
+  "ingredient": [
+    {
+      "item": "beneath:wood/hanging_sign/bismuth_bronze/crimson"
+    },
+    {
+      "item": "beneath:wood/hanging_sign/bismuth_bronze/warped"
+    }
+  ],
+  "welding_temperature": 788.0
+}

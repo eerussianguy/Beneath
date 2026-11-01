@@ -31,7 +31,6 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.DecorationBlockHolder;
 import net.dries007.tfc.common.blocks.wood.Wood;
-import net.dries007.tfc.util.Metal;
 import net.dries007.tfc.util.registry.IdHolder;
 
 import static com.eerussianguy.beneath.common.blocks.BeneathBlockTags.*;
@@ -100,96 +99,51 @@ public class BuiltinBlockTags extends TagsProvider<Block> implements Accessors
         tag(Tags.Blocks.COBBLESTONES).add(BeneathBlocks.COBBLERACK);
         tag(Tags.Blocks.COBBLESTONES_MOSSY).add(BeneathBlocks.FUNGAL_COBBLERACK);
 
-        // WOODS
+        // Woods
+        tag(BlockTags.PLANKS).add(BeneathBlocks.WOODS, Wood.BlockType.PLANKS);
+        tag(BlockTags.WOODEN_BUTTONS).add(BeneathBlocks.WOODS, Wood.BlockType.BUTTON);
+        tag(BlockTags.WOODEN_DOORS).add(BeneathBlocks.WOODS, Wood.BlockType.DOOR);
+        tag(BlockTags.WOODEN_STAIRS).add(BeneathBlocks.WOODS, Wood.BlockType.STAIRS);
+        tag(BlockTags.WOODEN_SLABS).add(BeneathBlocks.WOODS, Wood.BlockType.SLAB);
+        tag(BlockTags.WOODEN_FENCES)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.FENCE)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.LOG_FENCE);
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(BeneathBlocks.WOODS, Wood.BlockType.PRESSURE_PLATE);
+        tag(BlockTags.WOODEN_TRAPDOORS).add(BeneathBlocks.WOODS, Wood.BlockType.TRAPDOOR);
+        tag(BlockTags.SAPLINGS).add(BeneathBlocks.WOODS, Wood.BlockType.SAPLING);
+        tag(BlockTags.FLOWER_POTS).add(BeneathBlocks.WOODS, Wood.BlockType.POTTED_SAPLING);
+        tag(BlockTags.LOGS_THAT_BURN).addTags(CRIMSON_LOGS, WARPED_LOGS);
+        tag(BlockTags.LEAVES).add(BeneathBlocks.WOODS, Wood.BlockType.LEAVES);
+        tag(BlockTags.STANDING_SIGNS).add(BeneathBlocks.WOODS, Wood.BlockType.SIGN);
+        tag(BlockTags.WALL_SIGNS).add(BeneathBlocks.WOODS, Wood.BlockType.WALL_SIGN);
+        tag(BlockTags.CEILING_HANGING_SIGNS).add2(BeneathBlocks.CEILING_HANGING_SIGNS);
+        tag(BlockTags.WALL_HANGING_SIGNS).add2(BeneathBlocks.WALL_HANGING_SIGNS);
+        tag(BlockTags.FENCE_GATES).add(BeneathBlocks.WOODS, Wood.BlockType.FENCE_GATE);
+        tag(BlockTags.MINEABLE_WITH_AXE)
+            .addOnly2(BeneathBlocks.WOODS, k -> k != Wood.BlockType.LEAVES && k != Wood.BlockType.SAPLING && k != Wood.BlockType.POTTED_SAPLING && k != Wood.BlockType.FALLEN_LEAVES);
+        tag(BlockTags.MINEABLE_WITH_HOE)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.LEAVES)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.FALLEN_LEAVES)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.SAPLING)
+            .add2(BeneathBlocks.WALL_HANGING_SIGNS)
+            .add2(BeneathBlocks.CEILING_HANGING_SIGNS);
 
-        // Stuff without individual tags that still needs to be mineable with an axe
-        addAllStems(Wood.BlockType.BOOKSHELF, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.TOOL_RACK, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.TWIG, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.TWIG, TFCTags.Blocks.CAN_BE_SNOW_PILED);
-        addAllStems(Wood.BlockType.LOOM, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.SLUICE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.BARREL, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.LECTERN, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.SCRIBING_TABLE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.SEWING_TABLE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.SHELF, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.AXLE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.BLADED_AXLE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.ENCASED_AXLE, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.CLUTCH, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.GEAR_BOX, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.HORIZONTAL_SUPPORT, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.VERTICAL_SUPPORT, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.WATER_WHEEL, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.CRATE, BlockTags.MINEABLE_WITH_AXE);
+        tag(Tags.Blocks.CHESTS_WOODEN)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.CHEST)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.TRAPPED_CHEST);
+        tag(Tags.Blocks.CHESTS_TRAPPED).add(BeneathBlocks.WOODS, Wood.BlockType.TRAPPED_CHEST);
+        tag(Tags.Blocks.FENCE_GATES_WOODEN).add(BeneathBlocks.WOODS, Wood.BlockType.FENCE_GATE);
+        tag(Tags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES).add(BeneathBlocks.WOODS, Wood.BlockType.WORKBENCH);
 
-        // For all true wood types
-        addAllStems(Wood.BlockType.BARREL, TFCTags.Blocks.CLOCK_READABLE);
-        addAllStems(Wood.BlockType.PLANKS, BlockTags.PLANKS);
-        addAllStems(Wood.BlockType.DOOR, BlockTags.WOODEN_DOORS); // doors? mob interactable doors? added automatically from this?
-        addAllStems(Wood.BlockType.TRAPDOOR, BlockTags.WOODEN_TRAPDOORS);
-        addAllStems(Wood.BlockType.FENCE, Tags.Blocks.FENCES_WOODEN);
-        addAllStems(Wood.BlockType.LOG_FENCE, Tags.Blocks.FENCES_WOODEN);
-        addAllStems(Wood.BlockType.FENCE, BlockTags.WOODEN_FENCES);
-        addAllStems(Wood.BlockType.LOG_FENCE, BlockTags.WOODEN_FENCES);
-        addAllStems(Wood.BlockType.FENCE_GATE, Tags.Blocks.FENCE_GATES_WOODEN); // unstable bottom center?
-        addAllStems(Wood.BlockType.BUTTON, BlockTags.WOODEN_BUTTONS);
-        addAllStems(Wood.BlockType.PRESSURE_PLATE, BlockTags.WOODEN_PRESSURE_PLATES); // Wall post overrides?
-        addAllStems(Wood.BlockType.SLAB, BlockTags.WOODEN_SLABS);
-        addAllStems(Wood.BlockType.STAIRS, BlockTags.WOODEN_STAIRS);
-        addAllStems(Wood.BlockType.WORKBENCH, TFCTags.Blocks.WORKBENCHES);
-        addAllStems(Wood.BlockType.WORKBENCH, Tags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES);
-        addAllStems(Wood.BlockType.WORKBENCH, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.CHEST, Tags.Blocks.CHESTS_WOODEN); // tfc Pet sits on
-        addAllStems(Wood.BlockType.CHEST, BlockTags.MINEABLE_WITH_AXE); // tfc Pet sits on
-        addAllStems(Wood.BlockType.TRAPPED_CHEST, Tags.Blocks.CHESTS_WOODEN);
-        addAllStems(Wood.BlockType.TRAPPED_CHEST, BlockTags.MINEABLE_WITH_AXE);
-        addAllStems(Wood.BlockType.HORIZONTAL_SUPPORT, TFCTags.Blocks.SUPPORT_BEAMS);
-        addAllStems(Wood.BlockType.VERTICAL_SUPPORT, TFCTags.Blocks.SUPPORT_BEAMS);
-        addAllStems(Wood.BlockType.SIGN, BlockTags.STANDING_SIGNS);
-        addAllStems(Wood.BlockType.WALL_SIGN, BlockTags.WALL_SIGNS);
         makeStandardLogTag(Stem.CRIMSON, CRIMSON_LOGS);
-        makeStandardLogTag(Stem.CRIMSON, WARPED_LOGS);
-        tag(BlockTags.LOGS).addTags(CRIMSON_LOGS, WARPED_LOGS);
-
-        // For every tree species
-        addAllStems(Wood.BlockType.SAPLING, BlockTags.SAPLINGS);
-        addAllStems(Wood.BlockType.POTTED_SAPLING, BlockTags.FLOWER_POTS);
-        addAllStems(Wood.BlockType.FALLEN_LEAVES, TFCTags.Blocks.FALLEN_LEAVES); // Lots to check
-        addAllStems(Wood.BlockType.LEAVES, BlockTags.LEAVES); // Lots to check
-
-        // Breakable by Sharp tools
-        breakableBySharps(Wood.BlockType.LEAVES);
-        breakableBySharps(Wood.BlockType.FALLEN_LEAVES);
-        breakableBySharps(Wood.BlockType.SAPLING);
-
-        // Hanging Signs
-        for (Metal metal : Metal.values())
-        {
-            if (metal.allParts())
-            {
-                for (Stem wood : Stem.values())
-                {
-                    tag(BlockTags.WALL_HANGING_SIGNS).add(BeneathBlocks.WALL_HANGING_SIGNS.get(wood).get(metal).get());
-                    tag(BlockTags.CEILING_HANGING_SIGNS).add(BeneathBlocks.CEILING_HANGING_SIGNS.get(wood).get(metal).get());
-                }
-            }
-        }
-    }
-
-    private void breakableBySharps(Wood.BlockType wood)
-    {
-        addAllStems(wood, BlockTags.MINEABLE_WITH_HOE);
-        addAllStems(wood, TFCTags.Blocks.MINEABLE_WITH_KNIFE);
-        addAllStems(wood, TFCTags.Blocks.MINEABLE_WITH_SCYTHE);
-    }
-
-    private void addAllStems(Wood.BlockType type, TagKey<Block> tagKey)
-    {
-        BeneathBlocks.WOODS.forEach(
-            (s, m) -> tag(tagKey).add(s.getBlock(type).get())
-        );
+        makeStandardLogTag(Stem.WARPED, WARPED_LOGS);
+        tag(TFCTags.Blocks.FALLEN_LEAVES).add(BeneathBlocks.WOODS, Wood.BlockType.FALLEN_LEAVES);
+        tag(TFCTags.Blocks.WORKBENCHES).add(BeneathBlocks.WOODS, Wood.BlockType.WORKBENCH);
+        tag(TFCTags.Blocks.SUPPORT_BEAMS)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.HORIZONTAL_SUPPORT)
+            .add(BeneathBlocks.WOODS, Wood.BlockType.VERTICAL_SUPPORT);
+        tag(TFCTags.Blocks.CAN_BE_SNOW_PILED).add(BeneathBlocks.WOODS, Wood.BlockType.TWIG);
+        tag(TFCTags.Blocks.CLOCK_READABLE).add(BeneathBlocks.WOODS, Wood.BlockType.BARREL);
     }
 
     private void makeStandardLogTag(Stem logType, TagKey<Block> blockTag)
